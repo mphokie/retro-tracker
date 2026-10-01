@@ -1,0 +1,42 @@
+{
+  "name": "retro-inventory",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc --noEmit && vite build",
+    "test": "tsx --test tests/*.test.ts",
+    "export:table": "tsx scripts/export-table.ts",
+    "import:table": "tsx scripts/import-table.ts",
+    "cdk": "cdk",
+    "synth": "npm run build && cdk synth",
+    "deploy": "npm run build && cdk deploy --outputs-file cdk-outputs.json",
+    "deploy:dev": "npm run build && cdk deploy -c environment=dev --outputs-file cdk-outputs.dev.json",
+    "deploy:test": "npm run build && cdk deploy -c environment=test --outputs-file cdk-outputs.test.json",
+    "deploy:prod": "npm run build && cdk deploy -c environment=prod --outputs-file cdk-outputs.prod.json"
+  },
+  "dependencies": {
+    "@aws-lambda-powertools/logger": "^2.35.0",
+    "@aws-sdk/client-dynamodb": "^3.0.0",
+    "@aws-sdk/lib-dynamodb": "^3.0.0",
+    "aws-amplify": "^6.0.0",
+    "aws-cdk-lib": "^2.260.0",
+    "constructs": "^10.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@aws-sdk/credential-providers": "^3.1141.0",
+    "@types/aws-lambda": "^8.10.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "aws-cdk": "^2.1128.0",
+    "esbuild": "^0.25.0",
+    "tsx": "^4.0.0",
+    "typescript": "~5.9.3",
+    "vite": "^7.0.0"
+  }
+}

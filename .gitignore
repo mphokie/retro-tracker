@@ -1,0 +1,11 @@
+node_modules/
+exports/
+/items.json
+dist/
+cdk.out/
+cdk-outputs.json
+cdk-outputs.*.json
+cdk.context.json
+public/config.json
+.env*
+!.env.example
