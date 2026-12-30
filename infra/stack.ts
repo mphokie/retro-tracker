@@ -1,11 +1,4 @@
-import {
-  Stack,
-  StackProps,
-  CfnOutput,
-  Duration,
-  RemovalPolicy,
-  Tags,
-} from 'aws-cdk-lib';
+import { Stack, StackProps, CfnOutput, Duration, RemovalPolicy, Tags } from 'aws-cdk-lib';
 import { Construct } from 'constructs';
 import * as s3 from 'aws-cdk-lib/aws-s3';
 import * as cloudfront from 'aws-cdk-lib/aws-cloudfront';
@@ -39,8 +32,7 @@ export class RetroStack extends Stack {
     const customDomain = props.environment === 'prod';
     const domainName = 'retro.mphokie.com';
     const zoneId = props.hostedZoneId?.trim();
-    if (customDomain && !zoneId)
-      throw new Error('Prod requires -c hostedZoneId=YOUR_MPHOKIE_COM_ZONE_ID.');
+    if (customDomain && !zoneId) throw new Error('Prod requires -c hostedZoneId=YOUR_MPHOKIE_COM_ZONE_ID.');
     if (customDomain && this.region !== 'us-east-1')
       throw new Error('Deploy this stack in us-east-1 for the CloudFront certificate.');
     const zone = customDomain
@@ -72,8 +64,7 @@ export class RetroStack extends Stack {
         origin: origins.S3BucketOrigin.withOriginAccessControl(bucket),
         viewerProtocolPolicy: cloudfront.ViewerProtocolPolicy.REDIRECT_TO_HTTPS,
         cachePolicy: cloudfront.CachePolicy.CACHING_OPTIMIZED,
-        responseHeadersPolicy:
-          cloudfront.ResponseHeadersPolicy.SECURITY_HEADERS,
+        responseHeadersPolicy: cloudfront.ResponseHeadersPolicy.SECURITY_HEADERS,
       },
       priceClass: cloudfront.PriceClass.PRICE_CLASS_100,
     });
@@ -128,7 +119,7 @@ export class RetroStack extends Stack {
     const fn = new NodejsFunction(this, 'ItemsHandler', {
       functionName: `retro-inventory-items-${props.environment}`,
       entry: resolve('backend/handler.ts'),
-      runtime: lambda.Runtime.NODEJS_22_X,
+      runtime: lambda.Runtime.NODEJS_LATEST,
       handler: 'handler',
       environment: {
         TABLE_NAME: table.tableName,
